@@ -14,13 +14,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.grassp import train_one  # noqa: E402
-from duet_clean.large_protocol import (  # noqa: E402
+from duet_clean.grassp import train_one
+from duet_clean.large_protocol import (
     LARGE_MANIFEST,
     load_large_manifest,
     sampling_weights,
 )
-from duet_clean.large_results import (  # noqa: E402
+from duet_clean.large_results import (
     load_selected,
     output_path,
     save_standard_result,

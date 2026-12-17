@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.followup_stats import METRICS  # noqa: E402
+from duet_clean.followup_stats import METRICS
 
 
 EXPECTED_SIZE_METHODS = [

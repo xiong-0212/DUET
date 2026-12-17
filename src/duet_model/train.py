@@ -481,9 +481,10 @@ def main():
                     'label': g.y.cpu().numpy().astype(int).tolist(),
                 }
 
+    graphs_file_rel = os.path.relpath(graphs_file, ROOT)
     ckpt = {'state_dict': best['state'], 'threshold': th, 'tag': a.tag, 'seed': a.seed,
             'preset': preset, 'config': cfg, 'num_relations': num_relations,
-            'graphs_file': graphs_file, 'rel_names': gobj.get('rel_names'),
+            'graphs_file': graphs_file_rel, 'rel_names': gobj.get('rel_names'),
             'val_leaked_removed': val_leaked_removed,
             'val_metrics': val_metrics, 'val_metrics_at_0.5': val_metrics_05,
             'test_metrics': test_metrics,
@@ -511,7 +512,7 @@ def main():
                               else a.fixed_epochs),
            'threshold': th,
 
-           'graphs_file': graphs_file, 'rel_names': gobj.get('rel_names'),
+           'graphs_file': graphs_file_rel, 'rel_names': gobj.get('rel_names'),
            'bp_threshold': gobj.get('bp_threshold'), 'sim_k': gobj.get('sim_k'),
            'weight_mode': gobj.get('weight_mode'), 'rand_sub': gobj.get('rand_sub'),
            'wnorm': cfg['model'].get('wnorm'),

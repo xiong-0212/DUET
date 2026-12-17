@@ -13,16 +13,16 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.cobra import attach_embeddings, train_one  # noqa: E402
-from duet_clean.comparison import EXTERNAL_TESTS  # noqa: E402
-from duet_clean.experiments import load_rinalmo_embeddings  # noqa: E402
-from duet_clean.io import write_json  # noqa: E402
-from duet_clean.large_protocol import (  # noqa: E402
+from duet_clean.cobra import attach_embeddings, train_one
+from duet_clean.comparison import EXTERNAL_TESTS
+from duet_clean.experiments import load_rinalmo_embeddings
+from duet_clean.io import write_json
+from duet_clean.large_protocol import (
     LARGE_MANIFEST,
     load_large_manifest,
     sampling_weights,
 )
-from duet_clean.large_results import (  # noqa: E402
+from duet_clean.large_results import (
     load_selected,
     output_path,
     save_standard_result,

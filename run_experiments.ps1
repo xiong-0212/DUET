@@ -1,5 +1,5 @@
 param(
-    [string]$Python = "E:\conda_envs\xxx\python.exe",
+    [string]$Python = "python",
     [int]$Jobs = 3
 )
 

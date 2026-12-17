@@ -11,9 +11,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.comparison import holm_adjust, paired_test  # noqa: E402
-from duet_clean.large_training import select_cv_hyperparameters  # noqa: E402
-from duet_clean.metrics import compute_metrics  # noqa: E402
+from duet_clean.comparison import holm_adjust, paired_test
+from duet_clean.large_training import select_cv_hyperparameters
+from duet_clean.metrics import compute_metrics
 
 
 SEEDS = [42, 0, 1, 2, 3, 7, 11, 13, 17, 23]

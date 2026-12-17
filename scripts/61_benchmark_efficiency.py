@@ -15,8 +15,8 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src" / "duet_model"))
 sys.path.insert(0, str(ROOT / "src" / "grassp_model"))
 
-from grassp_model.RNABP import HybridRNABindingSiteModel  # noqa: E402
-from rgcn_model import build_model  # noqa: E402
+from grassp_model.RNABP import HybridRNABindingSiteModel
+from rgcn_model import build_model
 
 
 SPLITS = ["TE18", "TL12", "JL10"]

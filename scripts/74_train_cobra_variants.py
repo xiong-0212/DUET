@@ -22,16 +22,16 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.cobra import attach_embeddings, train_one  # noqa: E402
-from duet_clean.comparison import EXTERNAL_TESTS  # noqa: E402
-from duet_clean.large_protocol import load_large_manifest  # noqa: E402
-from duet_clean.large_results import (  # noqa: E402
+from duet_clean.cobra import attach_embeddings, train_one
+from duet_clean.comparison import EXTERNAL_TESTS
+from duet_clean.large_protocol import load_large_manifest
+from duet_clean.large_results import (
     load_selected,
     output_path,
     save_standard_result,
     standardize_result,
 )
-from duet_clean.large_training import select_cv_hyperparameters  # noqa: E402
+from duet_clean.large_training import select_cv_hyperparameters
 
 GRAPH = ROOT / "data" / "processed" / "graph_large_p80_cv5.pt"
 DUAL = ROOT / "data" / "processed" / "dual_large_p80_cv5.pt"
@@ -59,7 +59,6 @@ def features(asset: dict, kind: str) -> dict[str, torch.Tensor]:
             if kind == "graph":
                 output[graph.rna_id] = graph.x.float()
                 continue
-            # RiNALMo occupies columns 640:1920 of the dual features
             output[graph.rna_id] = graph.x[:, 640:1920].float()
     return output
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_release": "SMARTPocket",
-  "source_file": "E:\\paper\\r_little\\duet\\data\\external\\external_sets.json",
+  "source_file": "data/external/external_sets.json",
   "source_sha256": "d1d529e9430ba34eca0c5ad42fe9bfed8cb5a8455a80f4396de3880f7577ad06",
   "policy": {
     "identity": "global alignment matches / alignment columns",

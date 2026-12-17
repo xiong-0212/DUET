@@ -11,7 +11,7 @@ from torch_geometric.data import Data
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.grassp import _per_chain  # noqa: E402
+from duet_clean.grassp import _per_chain
 
 
 class GrasspPerChainTests(unittest.TestCase):

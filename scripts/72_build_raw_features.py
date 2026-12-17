@@ -13,6 +13,7 @@ RiNALMo embeddings for the same records already exist in rinalmo_embeddings.pt.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,9 +24,18 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-RNAFM_REPO = Path(r"E:\paper\dtc_m6am\me\RNA-FM-main")
-RNAFM_CKPT = RNAFM_REPO / "pretrained" / "RNA-FM_pretrained.pth"
-SS_OUTPUT = Path(r"E:\paper\r_little\duet\data\raw\ss_output.tsv")
+RNAFM_REPO = Path(
+    os.environ.get("RNAFM_REPO", str(ROOT / "external" / "RNA-FM-main"))
+)
+RNAFM_CKPT = Path(
+    os.environ.get(
+        "RNAFM_CKPT",
+        str(RNAFM_REPO / "pretrained" / "RNA-FM_pretrained.pth"),
+    )
+)
+SS_OUTPUT = Path(
+    os.environ.get("SS_OUTPUT", str(ROOT / "data" / "raw" / "ss_output.tsv"))
+)
 BASES = {"A", "U", "C", "G"}
 PAIRS = {("A", "U"), ("U", "A"), ("G", "C"), ("C", "G"), ("G", "U"), ("U", "G")}
 

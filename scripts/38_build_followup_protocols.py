@@ -8,15 +8,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.followup_data import (  # noqa: E402
+from duet_clean.followup_data import (
     build_repeated_cv_manifests,
     build_exact_deduplicated_manifest,
     build_size_curve_manifests,
     validate_manifest,
     write_manifest,
 )
-from duet_clean.identity import IdentityEngine  # noqa: E402
-from duet_clean.io import load_config, write_json  # noqa: E402
+from duet_clean.identity import IdentityEngine
+from duet_clean.io import load_config, write_json
 
 
 def load(name: str) -> dict:

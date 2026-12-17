@@ -13,15 +13,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.cobra import CoBRAHead, attach_embeddings, evaluate  # noqa: E402
-from duet_clean.experiments import (  # noqa: E402
+from duet_clean.cobra import CoBRAHead, attach_embeddings, evaluate
+from duet_clean.experiments import (
     EXTERNAL_TESTS,
     load_rinalmo_embeddings,
     manifest_splits,
     old_exact_deleak_splits,
     paper_splits,
 )
-from duet_clean.io import project_path, write_json  # noqa: E402
+from duet_clean.io import project_path, write_json
 
 
 def main() -> int:

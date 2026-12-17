@@ -8,8 +8,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.io import load_config  # noqa: E402
-from duet_clean.validation import validate_manifests  # noqa: E402
+from duet_clean.io import load_config
+from duet_clean.validation import validate_manifests
 
 
 def main() -> int:

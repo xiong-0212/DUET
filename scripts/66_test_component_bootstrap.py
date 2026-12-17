@@ -14,7 +14,6 @@ SPLITS = ["TE18", "TL12", "JL10", "RB9"]
 N_RESAMPLES = 2000
 BOOTSTRAP_SEED = 20261024
 
-# Verified by the canonical test identity audit at 80% identity and length ratio 0.8.
 TEST_COMPONENT_PAIRS = [
     ("1f1t_A", "1q8n_A"),
     ("7td7_A", "7tzr_X"),

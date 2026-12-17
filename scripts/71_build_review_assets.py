@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.large_protocol import load_large_manifest  # noqa: E402
+from duet_clean.large_protocol import load_large_manifest
 
 PROCESSED = ROOT / "data" / "processed"
 BASE_GRAPH = PROCESSED / "graph_large_p80_cv5.pt"

@@ -9,7 +9,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.followup_stats import (  # noqa: E402
+from duet_clean.followup_stats import (
     apply_bootstrap_family_holm,
     bootstrap_metric_compare,
     compare_metric_runs,

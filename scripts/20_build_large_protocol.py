@@ -9,10 +9,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.identity import IdentityEngine  # noqa: E402
-from duet_clean.io import load_config  # noqa: E402
-from duet_clean.io import write_json  # noqa: E402
-from duet_clean.large_protocol import (  # noqa: E402
+from duet_clean.identity import IdentityEngine
+from duet_clean.io import load_config
+from duet_clean.io import write_json
+from duet_clean.large_protocol import (
     LARGE_MANIFEST,
     build_large_protocol,
     cluster_leakage_audit,
@@ -46,7 +46,7 @@ def main() -> int:
             f"{leakage['n_violations']} cross-fold homology violations"
         )
     environment = {
-        "python_executable": sys.executable,
+        "python_executable": "python",
         "python_version": sys.version.split()[0],
         "platform": platform.platform(),
     }

@@ -3,7 +3,7 @@
   "large_manifest_sha256": "1651b81d826f7bb47cfa9928b4d26804a3237b3438b3a6f925d17d44f6222203",
   "reference_pool_records": 290,
   "reference_test_records": 44,
-  "source": "E:\\paper\\r_little\\duet\\data\\external\\external_sets.json",
+  "source": "data/external/external_sets.json",
   "source_sha256": "d1d529e9430ba34eca0c5ad42fe9bfed8cb5a8455a80f4396de3880f7577ad06",
   "splits": {
     "external_jiang": {

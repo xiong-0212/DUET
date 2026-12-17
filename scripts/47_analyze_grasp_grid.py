@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.followup_stats import (  # noqa: E402
+from duet_clean.followup_stats import (
     METRICS,
     apply_bootstrap_family_holm,
     apply_metric_holm,
@@ -16,7 +16,7 @@ from duet_clean.followup_stats import (  # noqa: E402
     compare_metric_runs,
     summarize_metrics,
 )
-from duet_clean.large_stats import SHARED_SPLITS, load_final  # noqa: E402
+from duet_clean.large_stats import SHARED_SPLITS, load_final
 
 
 SEEDS = [42, 0, 1, 2, 3, 7, 11, 13, 17, 23]

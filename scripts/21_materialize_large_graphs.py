@@ -13,9 +13,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.grassp import PROCESSED_PATHS, load_processed_chains  # noqa: E402
-from duet_clean.large_protocol import LARGE_MANIFEST, load_large_manifest  # noqa: E402
-from duet_clean.models import Record  # noqa: E402
+from duet_clean.grassp import PROCESSED_PATHS, load_processed_chains
+from duet_clean.large_protocol import LARGE_MANIFEST, load_large_manifest
+from duet_clean.models import Record
 
 
 SPLIT_ORDER = ["TE18", "TL12", "JL10", "RB9", "pool"]

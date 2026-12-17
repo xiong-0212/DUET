@@ -107,7 +107,6 @@ def holm(pvals):
     return [float(v) for v in adjusted]
 
 
-# ---------------------------------------------------------------- threshold sweep
 def threshold_sweep():
     thresholds = [round(0.05 + 0.05 * i, 2) for i in range(19)]
     methods = ["duet_ensemble", "cobra"]
@@ -145,7 +144,6 @@ def threshold_sweep():
     return {"thresholds": thresholds, "rows": rows}
 
 
-# ---------------------------------------------------------------- fold table
 def fold_table():
     clusters = {}
     with open(os.path.join(RES, "large_protocol", "large_p80_cv5_clusters.csv")) as handle:
@@ -207,7 +205,6 @@ def fold_table():
     return {"benchmark_mean_mcc_per_fold": table, "fold_composition": clusters}
 
 
-# ---------------------------------------------------------------- external per chain
 def external_per_chain():
     audit = load(os.path.join(RES, "large_protocol", "smartpocket_audit.json"))
     sets = ["external_jiang", "time_dependent"]
@@ -260,14 +257,12 @@ def external_per_chain():
                     "auc": {m: store[m]["auc"].get(chain) for m in methods},
                 }
             )
-    # duplicates guard
     for set_name, items in rows.items():
         seen = [item["chain"] for item in items]
         assert len(seen) == len(set(seen))
     return rows
 
 
-# ---------------------------------------------------------------- external filtering
 def external_filtering():
     audit = load(os.path.join(RES, "large_protocol", "smartpocket_audit.json"))
     summary = {}
@@ -307,7 +302,6 @@ def external_filtering():
     return summary
 
 
-# ---------------------------------------------------------------- structural controls
 def structural_controls():
     data = load(os.path.join(RES, "followup", "shuffled3d", "analysis.json"))
     summaries = {}
@@ -330,7 +324,6 @@ def structural_controls():
     return {"summaries": summaries, "comparisons": comparisons}
 
 
-# ---------------------------------------------------------------- test-chain pairs
 def test_pairs():
     from Bio import Align
 

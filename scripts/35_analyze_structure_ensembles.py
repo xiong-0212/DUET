@@ -7,14 +7,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.large_stats import (  # noqa: E402
+from duet_clean.large_stats import (
     INDEPENDENT_EXTERNAL,
     compare_runs,
     load_external,
     load_final,
     summarize,
 )
-from duet_clean.followup_stats import METRICS, summarize_metrics  # noqa: E402
+from duet_clean.followup_stats import METRICS, summarize_metrics
 
 
 SEEDS = [42, 0, 1, 2, 3, 7, 11, 13, 17, 23]

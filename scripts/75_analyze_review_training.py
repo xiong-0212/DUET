@@ -167,7 +167,6 @@ def main() -> int:
     size_curve = ROOT / "results" / "followup" / "size_curve"
     report: dict[str, Any] = {}
 
-    # ---------------------------------------------------------------- benchmark construction
     construction = {}
     clean = {
         "cobra": load_final(base, "cobra"),
@@ -204,7 +203,6 @@ def main() -> int:
         construction[variant]["contrast"]["MCC"]["p_holm"] = adjusted
     report["benchmark_construction"] = construction
 
-    # ---------------------------------------------------------------- label variants
     labels = {}
     for variant in ("union", "modal"):
         if variant not in construction:
@@ -212,7 +210,6 @@ def main() -> int:
         labels[variant] = construction[variant]["contrast"]
     report["label_variants"] = labels
 
-    # ---------------------------------------------------------------- resource curve
     curve = {}
     for size, root in (
         (40, review / "size40"),
@@ -251,7 +248,6 @@ def main() -> int:
             }
     report["resource_curve"] = {"values": curve, "interaction": interaction}
 
-    # ---------------------------------------------------------------- matched baselines
     baselines = {}
     baseline_root = review / "baselines"
     reference = load_final(base, "cobra")
@@ -268,7 +264,6 @@ def main() -> int:
             baselines[variant]["MCC"]["p_holm"] = adjusted
     report["matched_baselines"] = baselines
 
-    # ---------------------------------------------------------------- ensemble controls
     control = {}
     if (base / "final" / "cobra" / "seed42.json").exists():
         cobra_all = load_final(base, "cobra")

@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "duet_model"))
 sys.path.insert(0, str(ROOT / "src"))
 
-from rgcn_model import build_model  # noqa: E402
+from rgcn_model import build_model
 
 OUT = ROOT / "results" / "followup" / "mechanism"
 FIG = ROOT / "paper1" / "nature_version" / "figures" / "FigS_mechanism.pdf"

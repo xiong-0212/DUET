@@ -5,17 +5,14 @@
 The large-data protocol, crossed controls, SMARTPocket external validation,
 all-metric significance analysis, training-size curve, shuffled-3D control,
 repeated grouped CV, GRASSP sensitivity grid and duplicate-weighting ablation
-requested by `NEXT_CHAT_PROMPT.md` and `TASK_FOR_NEXT_AGENT.md` are complete.
+are complete.
 The large-protocol acceptance check is
 `results/large_protocol/acceptance.json` (`ok: true`); the follow-up gate is
-`results/followup/acceptance.json` (`ok: true`). All writes remain inside
-`E:\paper\r_little\duet_clean_rebuild`; the original `duet/` tree was used
-read-only.
+`results/followup/acceptance.json` (`ok: true`). All paths in this document are
+relative to the repository root.
 
 Environment used:
 
-- interpreter: `E:\conda_envs\xxx\python.exe`;
-- Conda base: `E:\miniconda3`;
 - Python 3.9.23, PyTorch 2.5.1, NumPy 1.26.4, SciPy 1.13.1;
 - GPU: NVIDIA GeForce RTX 3060.
 

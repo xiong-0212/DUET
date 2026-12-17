@@ -22,12 +22,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.followup_data import _manifest_hash, assign_clusters_balanced  # noqa: E402
-from duet_clean.followup_data import select_cluster_subset  # noqa: E402
-from duet_clean.identity import IdentityEngine  # noqa: E402
-from duet_clean.io import load_config, load_raw_dataset  # noqa: E402
-from duet_clean.large_protocol import assign_clusters, connected_components  # noqa: E402
-from duet_clean.models import Record  # noqa: E402
+from duet_clean.followup_data import _manifest_hash, assign_clusters_balanced
+from duet_clean.followup_data import select_cluster_subset
+from duet_clean.identity import IdentityEngine
+from duet_clean.io import load_config, load_raw_dataset
+from duet_clean.large_protocol import assign_clusters, connected_components
+from duet_clean.models import Record
 
 MANIFEST_DIR = ROOT / "data" / "clean" / "manifests"
 BASE = "large_p80_cv5"

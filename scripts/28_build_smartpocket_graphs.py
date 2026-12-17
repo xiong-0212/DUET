@@ -28,7 +28,12 @@ SS_PATH = EXTERNAL / "ss_external.tsv"
 CIF_CACHE = EXTERNAL / "cif_cache.json"
 OUTPUT = ROOT / "data" / "processed" / "smartpocket_external_graphs.pt"
 AUDIT = ROOT / "results" / "large_protocol" / "smartpocket_graphs_audit.json"
-ERNIE_DIR = Path("E:/paper/jm/ernierna-ss")
+ERNIE_DIR = Path(
+    os.environ.get(
+        "ERNIE_RNA_DIR",
+        str(ROOT / "data" / "external" / "ernierna-ss"),
+    )
+)
 STANDARD = {"A", "C", "G", "U"}
 ALIGNER = Align.PairwiseAligner()
 ALIGNER.mode = "global"
@@ -386,12 +391,12 @@ def main() -> int:
         "grassp_ernie": ("ernie", ["struct3d"], True),
     }
     output: dict[str, Any] = {
-        "source": str(SETS_PATH),
+        "source": SETS_PATH.relative_to(ROOT).as_posix(),
         "feature_definitions": {
             "rnafm": "RNA-FM layer-12 embeddings copied from the prior external audit",
             "rinalmo": "RiNALMo-giga embeddings copied from the prior external audit",
             "dual": "RNA-FM 640-d followed by RiNALMo-giga 1280-d",
-            "ernie": "ERNIE-RNA 12-layer 768-d embeddings extracted from E:/paper/jm/ernierna-ss",
+            "ernie": "ERNIE-RNA 12-layer 768-d embeddings",
             "struct3d": "directed per-residue top-8 Euclidean neighbours using C4', then P, then C1'",
             "ss_emb": "[paired, opening, closing, unpaired] from the released dot-bracket",
         },
@@ -403,7 +408,7 @@ def main() -> int:
             for record in records
         ]
     torch.save(output, OUTPUT)
-    audit["output"] = str(OUTPUT)
+    audit["output"] = OUTPUT.relative_to(ROOT).as_posix()
     audit["n_chains"] = len(records)
     audit["feature_definitions"] = output["feature_definitions"]
     AUDIT.write_text(

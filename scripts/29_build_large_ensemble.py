@@ -11,12 +11,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.large_results import (  # noqa: E402
+from duet_clean.large_results import (
     output_path,
     save_standard_result,
     standardize_result,
 )
-from duet_clean.large_training import select_cv_hyperparameters  # noqa: E402
+from duet_clean.large_training import select_cv_hyperparameters
 
 
 METHOD = "duet_ensemble"

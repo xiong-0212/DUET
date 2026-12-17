@@ -7,15 +7,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.dedup import (  # noqa: E402
+from duet_clean.dedup import (
     canonicalize_tests,
     collapse_exact_sequences,
     filter_homologs,
     remove_exact_overlap,
 )
-from duet_clean.identity import IdentityEngine  # noqa: E402
-from duet_clean.io import load_config, load_raw_dataset, write_json  # noqa: E402
-from duet_clean.pipeline import _manifest, _write_removal_ledger  # noqa: E402
+from duet_clean.identity import IdentityEngine
+from duet_clean.io import load_config, load_raw_dataset, write_json
+from duet_clean.pipeline import _manifest, _write_removal_ledger
 
 
 NAME = "leakage_p80_keep_redundancy"

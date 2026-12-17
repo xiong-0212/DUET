@@ -17,14 +17,14 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src" / "duet_model"))
 
-from duet_clean.cobra import CoBRAHead  # noqa: E402
-from duet_clean.large_results import (  # noqa: E402
+from duet_clean.cobra import CoBRAHead
+from duet_clean.large_results import (
     output_path,
     save_standard_result,
     standardize_result,
 )
-from duet_clean.metrics import compute_metrics, safe_torch_load  # noqa: E402
-from rgcn_model import build_model  # noqa: E402
+from duet_clean.metrics import compute_metrics, safe_torch_load
+from rgcn_model import build_model
 
 
 EXTERNAL_SPLITS = ["external_jiang", "time_dependent", "hariboss_test"]

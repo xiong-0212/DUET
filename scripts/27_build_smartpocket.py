@@ -11,12 +11,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.identity import IdentityEngine  # noqa: E402
-from duet_clean.io import load_config, project_path  # noqa: E402
-from duet_clean.large_protocol import load_large_manifest  # noqa: E402
+from duet_clean.identity import IdentityEngine
+from duet_clean.io import load_config, project_path
+from duet_clean.large_protocol import load_large_manifest
 
 
-SOURCE_ROOT = Path("E:/paper/r_little/duet/data/external")
+SOURCE_ROOT = ROOT / "data" / "external"
 DEST_ROOT = ROOT / "data" / "external"
 OUTPUT = DEST_ROOT / "external_sets.json"
 AUDIT = ROOT / "results" / "large_protocol" / "smartpocket_audit.json"
@@ -46,6 +46,7 @@ def main() -> int:
     source_sets = json.loads(
         (SOURCE_ROOT / "external_sets.json").read_text(encoding="utf-8")
     )
+    source_relative = (SOURCE_ROOT / "external_sets.json").relative_to(ROOT).as_posix()
     config = load_config("configs/protocol.json")
     engine = IdentityEngine.from_config(config)
     benchmark, manifest = load_large_manifest()
@@ -59,7 +60,7 @@ def main() -> int:
 
     cleaned: dict[str, dict[str, Any]] = {}
     audit: dict[str, Any] = {
-        "source": str(SOURCE_ROOT / "external_sets.json"),
+        "source": source_relative,
         "source_sha256": sha256(SOURCE_ROOT / "external_sets.json"),
         "large_manifest": manifest["name"],
         "large_manifest_sha256": manifest["manifest_sha256"],
@@ -124,7 +125,7 @@ def main() -> int:
     payload = {
         "schema_version": 1,
         "source_release": "SMARTPocket",
-        "source_file": str(SOURCE_ROOT / "external_sets.json"),
+        "source_file": source_relative,
         "source_sha256": sha256(SOURCE_ROOT / "external_sets.json"),
         "policy": {
             "identity": "global alignment matches / alignment columns",
@@ -145,13 +146,16 @@ def main() -> int:
         json.dumps(audit, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
         encoding="utf-8",
     )
-    shutil.copy2(SOURCE_ROOT / "ss_external.tsv", DEST_ROOT / "ss_external.tsv")
-    shutil.copy2(SOURCE_ROOT / "fasta_cache.json", DEST_ROOT / "fasta_cache.json")
+    for name in ("ss_external.tsv", "fasta_cache.json"):
+        source = SOURCE_ROOT / name
+        destination = DEST_ROOT / name
+        if source.resolve() != destination.resolve():
+            shutil.copy2(source, destination)
     for name in ("emb_rnafm.pt", "emb_rinalmo.pt"):
-        shutil.copy2(
-            Path("E:/paper/r_little/duet_claude/data/external") / name,
-            DEST_ROOT / name,
-        )
+        source = SOURCE_ROOT / name
+        destination = DEST_ROOT / name
+        if source.resolve() != destination.resolve():
+            shutil.copy2(source, destination)
     print(
         json.dumps(
             {

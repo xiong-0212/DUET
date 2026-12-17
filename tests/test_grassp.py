@@ -7,8 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.experiments import manifest_splits  # noqa: E402
-from duet_clean.grassp import load_grassp_splits, to_grassp_candidates  # noqa: E402
+from duet_clean.experiments import manifest_splits
+from duet_clean.grassp import load_grassp_splits, to_grassp_candidates
 
 
 class GrasspDataTests(unittest.TestCase):
