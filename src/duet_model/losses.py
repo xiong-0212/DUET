@@ -6,7 +6,7 @@ import torch.nn.functional as F
 
 
 def compute_pos_weight(labels, floor: float = 3.0):
-
+    
     y = torch.as_tensor(labels).long().view(-1)
     pos = int((y == 1).sum())
     neg = int((y == 0).sum())
@@ -35,7 +35,7 @@ class WeightedBCE(nn.Module):
 
 
 class FocalLoss(nn.Module):
-
+    
 
     def __init__(self, alpha=0.75, gamma=2.0):
         super().__init__()
@@ -56,7 +56,7 @@ class FocalLoss(nn.Module):
 
 
 class ClassBalancedFocal(nn.Module):
-
+    
 
     def __init__(self, counts=(10000, 4000), gamma=3.0, beta=0.999):
         super().__init__()
@@ -76,7 +76,7 @@ class ClassBalancedFocal(nn.Module):
 
 
 class TCLFocalLoss(nn.Module):
-
+    
 
     def __init__(self, feat_dim=128, num_classes=2, lam=0.2, margin=4.0,
                  gamma=3.0, beta=0.999, counts=(10000, 4000)):
@@ -103,6 +103,39 @@ class TCLFocalLoss(nn.Module):
         return l_focal + self.lam * l_tcl, l_tcl
 
 
+def ranknet_loss(logits, target, graph_batch):
+    """Pair every positive with every negative inside the same RNA chain."""
+    if graph_batch is None:
+        return logits.sum() * 0.0
+    losses = []
+    target = target.long()
+    for graph_index in torch.unique(graph_batch):
+        mask = graph_batch == graph_index
+        positive = logits[mask & (target == 1)]
+        negative = logits[mask & (target == 0)]
+        if positive.numel() and negative.numel():
+            difference = positive.unsqueeze(1) - negative.unsqueeze(0)
+            losses.append(F.softplus(-difference).mean())
+    if not losses:
+        return logits.sum() * 0.0
+    return torch.stack(losses).mean()
+
+
+class TCLFocalRankLoss(TCLFocalLoss):
+    """TCL-focal loss plus an in-chain pairwise ranking objective."""
+
+    needs_batch = True
+
+    def __init__(self, rank_weight: float = 0.10, **kwargs):
+        super().__init__(**kwargs)
+        self.rank_weight = float(rank_weight)
+
+    def forward(self, logits, target, feat=None, graph_batch=None):
+        base, l_tcl = super().forward(logits, target, feat)
+        l_rank = ranknet_loss(logits, target, graph_batch)
+        return base + self.rank_weight * l_rank, l_tcl + l_rank
+
+
 class TverskyLoss(nn.Module):
     def __init__(self, alpha=0.3, beta=0.7, eps=1e-6):
         super().__init__()
@@ -117,7 +150,7 @@ class TverskyLoss(nn.Module):
 
 
 class LDAMLoss(nn.Module):
-
+    
 
     def __init__(self, counts=(10000, 4000), max_m=0.5, s=1.0):
         super().__init__()
@@ -144,6 +177,10 @@ BUILDERS = {
     'tcl_focal': lambda counts=None, **kw: TCLFocalLoss(
         counts=counts or (10000, 4000),
         feat_dim=kw.get('feat_dim', 128), lam=0.2, margin=4.0, gamma=3.0),
+
+    'tcl_focal_rank': lambda counts=None, **kw: TCLFocalRankLoss(
+        counts=counts or (10000, 4000), feat_dim=kw.get('feat_dim', 128),
+        lam=0.2, margin=4.0, gamma=3.0, rank_weight=0.10),
 
     'tversky': lambda counts=None, **kw: TverskyLoss(),
 

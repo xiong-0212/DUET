@@ -30,7 +30,7 @@ class RGCNBlock(nn.Module):
                      else None)
 
     def _weighted_conv(self, x, edge_index, edge_type, edge_weight):
-
+        
         conv = self.conv
         weight = conv.weight
         out = x.new_zeros(x.size(0), conv.out_channels)
@@ -70,7 +70,7 @@ class RGCNBlock(nn.Module):
 
 
 class RGCNBindingSiteModel(nn.Module):
-
+    
 
     def __init__(self, in_dim=640, hidden=128, num_relations=3, num_layers=2,
                  dropout=0.4, norm='graph', residual=True, num_bases=None,
@@ -119,7 +119,7 @@ class RGCNBindingSiteModel(nn.Module):
 
 
 class MLPOnly(nn.Module):
-
+    
 
     def __init__(self, in_dim=640, hidden=128, dropout=0.4, head_hidden=None):
         super().__init__()

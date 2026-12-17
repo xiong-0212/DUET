@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.io import load_manifest_records, project_path
+from duet_clean.io import load_manifest_records, project_path  # noqa: E402
 
 
 SOURCES = {

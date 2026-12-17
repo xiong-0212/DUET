@@ -10,15 +10,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.comparison import (
+from duet_clean.comparison import (  # noqa: E402
     SEEDS,
     holm_adjust,
     load_result,
     merge_member_probabilities,
     paired_test,
 )
-from duet_clean.io import write_json
-from duet_clean.metrics import compute_metrics, find_best_threshold
+from duet_clean.io import write_json  # noqa: E402
+from duet_clean.metrics import compute_metrics, find_best_threshold  # noqa: E402
 
 
 SHARED = ["TE18", "TL12", "JL10"]

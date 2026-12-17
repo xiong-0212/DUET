@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import shutil
 import sys
 from pathlib import Path
@@ -12,34 +11,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.identity import IdentityEngine
-from duet_clean.io import load_config, project_path
-from duet_clean.large_protocol import load_large_manifest
+from duet_clean.identity import IdentityEngine  # noqa: E402
+from duet_clean.io import load_config, project_path  # noqa: E402
+from duet_clean.large_protocol import load_large_manifest  # noqa: E402
 
 
-SOURCE_ROOT = ROOT / "data" / "external"
+SOURCE_ROOT = Path("E:/paper/r_little/duet/data/external")
 DEST_ROOT = ROOT / "data" / "external"
-EMBEDDING_ROOT = Path(
-    os.environ.get("DUET_EXTERNAL_EMBEDDINGS", str(SOURCE_ROOT))
-)
 OUTPUT = DEST_ROOT / "external_sets.json"
 AUDIT = ROOT / "results" / "large_protocol" / "smartpocket_audit.json"
-
-
-def relative_path(path: Path) -> str:
-    return path.resolve().relative_to(ROOT.resolve()).as_posix()
-
-
-def copy_if_distinct(source: Path, destination: Path) -> None:
-    if source.resolve() == destination.resolve():
-        return
-    if not source.exists():
-        raise FileNotFoundError(
-            f"Missing external asset {source.name}. "
-            "Set DUET_EXTERNAL_EMBEDDINGS to the directory containing "
-            "emb_rnafm.pt and emb_rinalmo.pt."
-        )
-    shutil.copy2(source, destination)
 
 
 def sha256(path: Path) -> str:
@@ -79,7 +59,7 @@ def main() -> int:
 
     cleaned: dict[str, dict[str, Any]] = {}
     audit: dict[str, Any] = {
-        "source": relative_path(SOURCE_ROOT / "external_sets.json"),
+        "source": str(SOURCE_ROOT / "external_sets.json"),
         "source_sha256": sha256(SOURCE_ROOT / "external_sets.json"),
         "large_manifest": manifest["name"],
         "large_manifest_sha256": manifest["manifest_sha256"],
@@ -144,7 +124,7 @@ def main() -> int:
     payload = {
         "schema_version": 1,
         "source_release": "SMARTPocket",
-        "source_file": relative_path(SOURCE_ROOT / "external_sets.json"),
+        "source_file": str(SOURCE_ROOT / "external_sets.json"),
         "source_sha256": sha256(SOURCE_ROOT / "external_sets.json"),
         "policy": {
             "identity": "global alignment matches / alignment columns",
@@ -165,13 +145,13 @@ def main() -> int:
         json.dumps(audit, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
         encoding="utf-8",
     )
-    copy_if_distinct(SOURCE_ROOT / "ss_external.tsv", DEST_ROOT / "ss_external.tsv")
-    copy_if_distinct(
-        SOURCE_ROOT / "fasta_cache.json",
-        DEST_ROOT / "fasta_cache.json",
-    )
+    shutil.copy2(SOURCE_ROOT / "ss_external.tsv", DEST_ROOT / "ss_external.tsv")
+    shutil.copy2(SOURCE_ROOT / "fasta_cache.json", DEST_ROOT / "fasta_cache.json")
     for name in ("emb_rnafm.pt", "emb_rinalmo.pt"):
-        copy_if_distinct(EMBEDDING_ROOT / name, DEST_ROOT / name)
+        shutil.copy2(
+            Path("E:/paper/r_little/duet_claude/data/external") / name,
+            DEST_ROOT / name,
+        )
     print(
         json.dumps(
             {

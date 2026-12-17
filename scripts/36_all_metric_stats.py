@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.followup_stats import (
+from duet_clean.followup_stats import (  # noqa: E402
     METRICS,
     apply_bootstrap_family_holm,
     apply_metric_holm,
@@ -18,8 +18,8 @@ from duet_clean.followup_stats import (
     compare_metric_runs,
     summarize_metrics,
 )
-from duet_clean.io import write_json
-from duet_clean.large_stats import (
+from duet_clean.io import write_json  # noqa: E402
+from duet_clean.large_stats import (  # noqa: E402
     EXTERNAL_SPLITS,
     FOUR_SPLITS,
     INDEPENDENT_EXTERNAL,

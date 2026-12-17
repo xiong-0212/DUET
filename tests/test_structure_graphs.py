@@ -12,22 +12,16 @@ sys.path.insert(0, str(ROOT / "src"))
 
 class StructureGraphTests(unittest.TestCase):
     def test_shuffle_preserves_degree_and_removes_self_loops(self) -> None:
-        true_path = ROOT / "data" / "processed" / "graphs_graph_seq3d_homology_p80.pt"
-        shuffled_path = (
-            ROOT
-            / "data"
-            / "processed"
-            / "graphs_graph_seq3d_shuffle_homology_p80.pt"
-        )
-        if not true_path.exists() or not shuffled_path.exists():
-            self.skipTest("requires generated structure graph assets")
         true_obj = torch.load(
-            true_path,
+            ROOT / "data" / "processed" / "graphs_graph_seq3d_homology_p80.pt",
             map_location="cpu",
             weights_only=False,
         )
         shuffled_obj = torch.load(
-            shuffled_path,
+            ROOT
+            / "data"
+            / "processed"
+            / "graphs_graph_seq3d_shuffle_homology_p80.pt",
             map_location="cpu",
             weights_only=False,
         )

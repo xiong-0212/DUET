@@ -1,12 +1,12 @@
 param(
-    [string]$Python = "python"
+    [string]$Python = "E:\conda_envs\xxx\python.exe"
 )
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-if (-not (Get-Command $Python -ErrorAction SilentlyContinue)) {
-    throw "Python executable not found on PATH: $Python"
+if (-not (Test-Path -LiteralPath $Python)) {
+    throw "Python executable not found: $Python"
 }
 
 $env:PYTHONIOENCODING = "utf-8"

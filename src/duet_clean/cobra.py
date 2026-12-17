@@ -13,7 +13,12 @@ from .models import Record
 
 
 class CoBRAHead(nn.Module):
-    def __init__(self, in_dim: int = 1280, hidden_dim: int = 64, dropout: float = 0.1):
+    def __init__(
+        self,
+        in_dim: int = 1280,
+        hidden_dim: int = 64,
+        dropout: float = 0.1,
+    ):
         super().__init__()
         self.mlp = nn.Sequential(
             nn.Linear(in_dim, 1024),
@@ -37,6 +42,9 @@ class CoBRAHead(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.classifier(self.mlp(x))
+
+    def features(self, x: torch.Tensor) -> torch.Tensor:
+        return self.mlp(x)
 
 
 @dataclass(frozen=True)
@@ -173,12 +181,30 @@ def train_one(
     sample_weights: dict[str, float] | None = None,
     fixed_epoch: int | None = None,
     threshold_override: float | None = None,
+    in_dim: int = 1280,
+    hidden_dim: int = 64,
+    loss: str = "ce",
 ) -> tuple[CoBRAHead, dict[str, Any]]:
     set_seed(seed)
     train_records = data["train"]
     val_records = data["val"]
-    model = CoBRAHead().to(device)
-    criterion = nn.CrossEntropyLoss()
+    model = CoBRAHead(in_dim=in_dim, hidden_dim=hidden_dim).to(device)
+    if loss == "tcl_focal":
+        import importlib.util
+        from pathlib import Path
+
+        path = Path(__file__).resolve().parents[1] / "duet_model" / "losses.py"
+        spec = importlib.util.spec_from_file_location("duet_losses", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        positives = sum(int(record.y.sum()) for record in train_records)
+        total = sum(int(record.y.numel()) for record in train_records)
+        counts = (total - positives, positives)
+        criterion = module.TCLFocalLoss(
+            feat_dim=hidden_dim, counts=counts, lam=0.2, margin=4.0, gamma=3.0
+        ).to(device)
+    else:
+        criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(
         model.parameters(),
         lr=learning_rate,
@@ -215,13 +241,19 @@ def train_one(
         ):
             x = torch.cat([record.x for record in batch]).to(device)
             y = torch.cat([record.y for record in batch]).to(device).long()
-            logits = model(x)
-            loss = criterion(logits, y)
+            if loss == "tcl_focal":
+                feature = model.features(x)
+                logits = model.classifier(feature)
+                margin = logits[:, 1] - logits[:, 0]
+                loss_value, _ = criterion(margin, y.float(), feature)
+            else:
+                logits = model(x)
+                loss_value = criterion(logits, y)
             optimizer.zero_grad()
-            loss.backward()
+            loss_value.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
             optimizer.step()
-            total_loss += float(loss.detach())
+            total_loss += float(loss_value.detach())
             n_batches += 1
         scheduler.step()
 

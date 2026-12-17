@@ -11,10 +11,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.experiments import manifest_splits
-from duet_clean.grassp import load_processed_chains, to_grassp_candidates
-from duet_clean.grassp import PROCESSED_PATHS
-from duet_clean.io import project_path
+from duet_clean.experiments import manifest_splits  # noqa: E402
+from duet_clean.grassp import load_processed_chains, to_grassp_candidates  # noqa: E402
+from duet_clean.grassp import PROCESSED_PATHS  # noqa: E402
+from duet_clean.io import project_path  # noqa: E402
 
 
 SPLITS = ["TE18", "TL12", "JL10", "val", "train"]

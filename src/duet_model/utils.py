@@ -62,7 +62,7 @@ def compute_metrics(y_true, y_prob, threshold: float = 0.5) -> dict:
 
 def find_best_threshold(y_true, y_prob, metric: str = 'mcc',
                         lo: float = 0.01, hi: float = 0.99, n: int = 99):
-
+    
     y_true = np.asarray(y_true).astype(int)
     y_prob = np.asarray(y_prob, dtype=float)
     best_t, best_s = 0.5, -np.inf
@@ -81,14 +81,14 @@ def find_best_threshold(y_true, y_prob, metric: str = 'mcc',
 
 def drop_edge(edge_index: torch.Tensor, edge_type: torch.Tensor, p: float,
               generator=None, edge_weight: torch.Tensor = None):
-
+    
     if p <= 0:
-        return (edge_index, edge_type) if edge_weight is None else\
+        return (edge_index, edge_type) if edge_weight is None else \
             (edge_index, edge_type, edge_weight)
     e = edge_index.size(1)
     keep = torch.rand(e, device=edge_index.device, generator=generator) >= p
     if keep.sum() == 0:
-        return (edge_index, edge_type) if edge_weight is None else\
+        return (edge_index, edge_type) if edge_weight is None else \
             (edge_index, edge_type, edge_weight)
     out = (edge_index[:, keep], edge_type[keep])
     if edge_weight is not None:

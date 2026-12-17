@@ -23,8 +23,8 @@ repository-code: "https://github.com/xiong-0212/DUET"
 url: "https://github.com/xiong-0212/DUET"
 doi: "10.5281/zenodo.23635381"
 license: MIT
-version: "1.0"
-date-released: 2026-10-21
+version: "1.2.0"
+date-released: 2026-12-17
 keywords:
   - RNA-small molecule binding
   - RNA language model

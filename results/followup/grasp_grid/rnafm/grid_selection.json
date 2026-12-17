@@ -1,0 +1,469 @@
+{
+  "best": {
+    "batch_size": 16,
+    "cv_seed": 42,
+    "dropout": 0.3,
+    "epoch_rule": "median of fold-best epochs selected at threshold 0.5",
+    "fold0_validation_threshold_score": 0.26930815095808547,
+    "fold_best_epochs": [
+      90,
+      6,
+      45,
+      11,
+      86
+    ],
+    "fold_files": [
+      "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold0.json",
+      "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold1.json",
+      "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold2.json",
+      "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold3.json",
+      "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold4.json"
+    ],
+    "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "hidden": 128,
+    "learning_rate": 0.001,
+    "method": "grassp_rnafm",
+    "n_oof_chains": 290,
+    "name": "lr0.001_bs16_h128_d0.3",
+    "oof_metrics_at_0.5": {
+      "AUC": 0.6475292734719155,
+      "AUPRC": 0.45990415620651687,
+      "Accuracy": 0.6546399089097638,
+      "F1": 0.49694205452472273,
+      "FN": 2074,
+      "FP": 2779,
+      "GMean": 0.6169423391918173,
+      "MCC": 0.23760626909596427,
+      "Precision": 0.46309891808346215,
+      "Recall": 0.5361216730038023,
+      "TN": 6802,
+      "TP": 2397,
+      "threshold": 0.5
+    },
+    "oof_metrics_at_selected_threshold": {
+      "AUC": 0.6475292734719155,
+      "AUPRC": 0.45990415620651687,
+      "Accuracy": 0.6934955878166809,
+      "F1": 0.44115738938627225,
+      "FN": 2771,
+      "FP": 1536,
+      "GMean": 0.5650406982059162,
+      "MCC": 0.2432858224881093,
+      "Precision": 0.5253399258343634,
+      "Recall": 0.38022813688212925,
+      "TN": 8045,
+      "TP": 1700,
+      "threshold": 0.7599999999999999
+    },
+    "oof_threshold_score": 0.2432858224881093,
+    "selected_epoch": 45,
+    "source_root": "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3",
+    "threshold": 0.7599999999999999
+  },
+  "candidates": [
+    {
+      "batch_size": 16,
+      "cv_seed": 42,
+      "dropout": 0.3,
+      "epoch_rule": "median of fold-best epochs selected at threshold 0.5",
+      "fold0_validation_threshold_score": 0.26930815095808547,
+      "fold_best_epochs": [
+        90,
+        6,
+        45,
+        11,
+        86
+      ],
+      "fold_files": [
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold0.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold1.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold2.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold3.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold4.json"
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "hidden": 128,
+      "learning_rate": 0.001,
+      "method": "grassp_rnafm",
+      "n_oof_chains": 290,
+      "name": "lr0.001_bs16_h128_d0.3",
+      "oof_metrics_at_0.5": {
+        "AUC": 0.6475292734719155,
+        "AUPRC": 0.45990415620651687,
+        "Accuracy": 0.6546399089097638,
+        "F1": 0.49694205452472273,
+        "FN": 2074,
+        "FP": 2779,
+        "GMean": 0.6169423391918173,
+        "MCC": 0.23760626909596427,
+        "Precision": 0.46309891808346215,
+        "Recall": 0.5361216730038023,
+        "TN": 6802,
+        "TP": 2397,
+        "threshold": 0.5
+      },
+      "oof_metrics_at_selected_threshold": {
+        "AUC": 0.6475292734719155,
+        "AUPRC": 0.45990415620651687,
+        "Accuracy": 0.6934955878166809,
+        "F1": 0.44115738938627225,
+        "FN": 2771,
+        "FP": 1536,
+        "GMean": 0.5650406982059162,
+        "MCC": 0.2432858224881093,
+        "Precision": 0.5253399258343634,
+        "Recall": 0.38022813688212925,
+        "TN": 8045,
+        "TP": 1700,
+        "threshold": 0.7599999999999999
+      },
+      "oof_threshold_score": 0.2432858224881093,
+      "selected_epoch": 45,
+      "source_root": "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h128_d0.3",
+      "threshold": 0.7599999999999999
+    },
+    {
+      "batch_size": 16,
+      "cv_seed": 42,
+      "dropout": 0.6,
+      "epoch_rule": "median of fold-best epochs selected at threshold 0.5",
+      "fold0_validation_threshold_score": 0.2782521429519873,
+      "fold_best_epochs": [
+        89,
+        51,
+        44,
+        49,
+        94
+      ],
+      "fold_files": [
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h86_d0.6\\cv\\grassp_rnafm\\seed42_fold0.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h86_d0.6\\cv\\grassp_rnafm\\seed42_fold1.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h86_d0.6\\cv\\grassp_rnafm\\seed42_fold2.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h86_d0.6\\cv\\grassp_rnafm\\seed42_fold3.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h86_d0.6\\cv\\grassp_rnafm\\seed42_fold4.json"
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "hidden": 86,
+      "learning_rate": 0.001,
+      "method": "grassp_rnafm",
+      "n_oof_chains": 290,
+      "name": "lr0.001_bs16_h86_d0.6",
+      "oof_metrics_at_0.5": {
+        "AUC": 0.6410063195649911,
+        "AUPRC": 0.4413660548414874,
+        "Accuracy": 0.620979220039852,
+        "F1": 0.5167846125929958,
+        "FN": 1623,
+        "FP": 3703,
+        "GMean": 0.6251396256306017,
+        "MCC": 0.23388472386786732,
+        "Precision": 0.4347427873607083,
+        "Recall": 0.6369939610825319,
+        "TN": 5878,
+        "TP": 2848,
+        "threshold": 0.5
+      },
+      "oof_metrics_at_selected_threshold": {
+        "AUC": 0.6410063195649911,
+        "AUPRC": 0.4413660548414874,
+        "Accuracy": 0.6233276401935668,
+        "F1": 0.5162233799469884,
+        "FN": 1647,
+        "FP": 3646,
+        "GMean": 0.6255110019919838,
+        "MCC": 0.23462696933043625,
+        "Precision": 0.4364760432766615,
+        "Recall": 0.631626034444196,
+        "TN": 5935,
+        "TP": 2824,
+        "threshold": 0.5099999999999999
+      },
+      "oof_threshold_score": 0.23462696933043625,
+      "selected_epoch": 51,
+      "source_root": "results\\followup\\grasp_grid\\rnafm\\lr0.001_bs16_h86_d0.6",
+      "threshold": 0.5099999999999999
+    },
+    {
+      "batch_size": 1,
+      "cv_seed": 42,
+      "dropout": 0.3,
+      "epoch_rule": "median of fold-best epochs selected at threshold 0.5",
+      "fold0_validation_threshold_score": 0.2649836567059822,
+      "fold_best_epochs": [
+        31,
+        12,
+        31,
+        11,
+        46
+      ],
+      "fold_files": [
+        "results\\followup\\grasp_grid\\rnafm\\lr0.0001_bs1_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold0.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.0001_bs1_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold1.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.0001_bs1_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold2.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.0001_bs1_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold3.json",
+        "results\\followup\\grasp_grid\\rnafm\\lr0.0001_bs1_h128_d0.3\\cv\\grassp_rnafm\\seed42_fold4.json"
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "hidden": 128,
+      "learning_rate": 0.0001,
+      "method": "grassp_rnafm",
+      "n_oof_chains": 290,
+      "name": "lr0.0001_bs1_h128_d0.3",
+      "oof_metrics_at_0.5": {
+        "AUC": 0.6430087286702221,
+        "AUPRC": 0.4476034123372346,
+        "Accuracy": 0.6328636493025904,
+        "F1": 0.5044664297377773,
+        "FN": 1845,
+        "FP": 3314,
+        "GMean": 0.6198255196931723,
+        "MCC": 0.22765315953423146,
+        "Precision": 0.4420875420875421,
+        "Recall": 0.5873406396779244,
+        "TN": 6267,
+        "TP": 2626,
+        "threshold": 0.5
+      },
+      "oof_metrics_at_selected_threshold": {
+        "AUC": 0.6430087286702221,
+        "AUPRC": 0.4476034123372346,
+        "Accuracy": 0.6316538571021919,
+        "F1": 0.5053516819571865,
+        "FN": 1827,
+        "FP": 3349,
+        "GMean": 0.6202070415640546,
+        "MCC": 0.2277394919562695,
+        "Precision": 0.44118137827465376,
+        "Recall": 0.5913665846566764,
+        "TN": 6232,
+        "TP": 2644,
+        "threshold": 0.48999999999999994
+      },
+      "oof_threshold_score": 0.2277394919562695,
+      "selected_epoch": 31,
+      "source_root": "results\\followup\\grasp_grid\\rnafm\\lr0.0001_bs1_h128_d0.3",
+      "threshold": 0.48999999999999994
+    }
+  ],
+  "confirmed_configurations": 3,
+  "design": "all 24 configurations on large-data fold 0; top 3 confirmed on folds 1-4",
+  "feature": "rnafm",
+  "fold0_screen": [
+    {
+      "batch_size": 16,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.2782521429519873,
+      "hidden": 86,
+      "learning_rate": 0.001,
+      "name": "lr0.001_bs16_h86_d0.6"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.26930815095808547,
+      "hidden": 128,
+      "learning_rate": 0.001,
+      "name": "lr0.001_bs16_h128_d0.3"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.2649836567059822,
+      "hidden": 128,
+      "learning_rate": 0.0001,
+      "name": "lr0.0001_bs1_h128_d0.3"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.26406377640417467,
+      "hidden": 86,
+      "learning_rate": 0.001,
+      "name": "lr0.001_bs1_h86_d0.3"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.2639216223977361,
+      "hidden": 86,
+      "learning_rate": 0.001,
+      "name": "lr0.001_bs16_h86_d0.3"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.2604343411235766,
+      "hidden": 86,
+      "learning_rate": 0.01,
+      "name": "lr0.01_bs16_h86_d0.3"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.2520575436720104,
+      "hidden": 128,
+      "learning_rate": 0.001,
+      "name": "lr0.001_bs1_h128_d0.6"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.24755180543698413,
+      "hidden": 128,
+      "learning_rate": 0.0001,
+      "name": "lr0.0001_bs16_h128_d0.3"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.24485489714218348,
+      "hidden": 86,
+      "learning_rate": 0.0001,
+      "name": "lr0.0001_bs1_h86_d0.3"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.2447023349356511,
+      "hidden": 86,
+      "learning_rate": 0.0001,
+      "name": "lr0.0001_bs16_h86_d0.3"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.24440033187400562,
+      "hidden": 128,
+      "learning_rate": 0.001,
+      "name": "lr0.001_bs1_h128_d0.3"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.23907585883784496,
+      "hidden": 128,
+      "learning_rate": 0.0001,
+      "name": "lr0.0001_bs1_h128_d0.6"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.23818878502139884,
+      "hidden": 86,
+      "learning_rate": 0.001,
+      "name": "lr0.001_bs1_h86_d0.6"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.2222228285005479,
+      "hidden": 86,
+      "learning_rate": 0.0001,
+      "name": "lr0.0001_bs1_h86_d0.6"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.21873782702636577,
+      "hidden": 128,
+      "learning_rate": 0.001,
+      "name": "lr0.001_bs16_h128_d0.6"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.21571382380516152,
+      "hidden": 128,
+      "learning_rate": 0.01,
+      "name": "lr0.01_bs16_h128_d0.3"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.21229742402600588,
+      "hidden": 128,
+      "learning_rate": 0.01,
+      "name": "lr0.01_bs16_h128_d0.6"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.20352376984147372,
+      "hidden": 86,
+      "learning_rate": 0.01,
+      "name": "lr0.01_bs1_h86_d0.3"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.1941187258909674,
+      "hidden": 86,
+      "learning_rate": 0.01,
+      "name": "lr0.01_bs16_h86_d0.6"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.3,
+      "fold0_validation_threshold_score": 0.17575412470585144,
+      "hidden": 128,
+      "learning_rate": 0.01,
+      "name": "lr0.01_bs1_h128_d0.3"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.16858992681420035,
+      "hidden": 128,
+      "learning_rate": 0.01,
+      "name": "lr0.01_bs1_h128_d0.6"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.09528964845635475,
+      "hidden": 128,
+      "learning_rate": 0.0001,
+      "name": "lr0.0001_bs16_h128_d0.6"
+    },
+    {
+      "batch_size": 16,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.056830324712521106,
+      "hidden": 86,
+      "learning_rate": 0.0001,
+      "name": "lr0.0001_bs16_h86_d0.6"
+    },
+    {
+      "batch_size": 1,
+      "dropout": 0.6,
+      "fold0_validation_threshold_score": 0.0,
+      "hidden": 86,
+      "learning_rate": 0.01,
+      "name": "lr0.01_bs1_h86_d0.6"
+    }
+  ]
+}

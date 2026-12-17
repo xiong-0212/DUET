@@ -1,14 +1,14 @@
 {
   "feature_definitions": {
     "dual": "RNA-FM 640-d followed by RiNALMo-giga 1280-d",
-    "ernie": "ERNIE-RNA 12-layer 768-d embeddings from ERNIE_RNA_DIR",
+    "ernie": "ERNIE-RNA 12-layer 768-d embeddings extracted from E:/paper/jm/ernierna-ss",
     "rinalmo": "RiNALMo-giga embeddings copied from the prior external audit",
     "rnafm": "RNA-FM layer-12 embeddings copied from the prior external audit",
     "ss_emb": "[paired, opening, closing, unpaired] from the released dot-bracket",
     "struct3d": "directed per-residue top-8 Euclidean neighbours using C4', then P, then C1'"
   },
   "n_chains": 19,
-  "output": "data/processed/smartpocket_external_graphs.pt",
+  "output": "E:\\paper\\r_little\\duet_clean_rebuild\\data\\processed\\smartpocket_external_graphs.pt",
   "sets": {
     "external_jiang": {
       "6IZP_A": {

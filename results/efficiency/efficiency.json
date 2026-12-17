@@ -1,0 +1,56 @@
+{
+  "device": "cpu",
+  "latency": {
+    "DUET DenseNet": {
+      "chains_per_second": 390.591981206718,
+      "mean_ms": 99.84843999999971,
+      "median_ms": 98.83099999999968,
+      "ms_per_chain": 2.5602164102564027,
+      "warmup_ms": 97.01850000000078
+    },
+    "DUET TCN": {
+      "chains_per_second": 426.5439853251357,
+      "mean_ms": 91.43254000000027,
+      "median_ms": 91.28960000000052,
+      "ms_per_chain": 2.3444241025641097,
+      "warmup_ms": 88.43310000000048
+    },
+    "DUET ensemble": {
+      "chains_per_second": 157.1081782460767,
+      "mean_ms": 248.23659999999973,
+      "median_ms": 247.62730000000133,
+      "ms_per_chain": 6.365041025641019,
+      "warmup_ms": 246.53019999999958
+    },
+    "DUET graph": {
+      "chains_per_second": 650.5468930881218,
+      "mean_ms": 59.94956000000009,
+      "median_ms": 59.87800000000032,
+      "ms_per_chain": 1.5371682051282074,
+      "warmup_ms": 62.81919999999985
+    },
+    "GRASSP RNA-FM": {
+      "chains_per_second": 781.7116357977437,
+      "mean_ms": 49.89051999999994,
+      "median_ms": 50.126399999999904,
+      "ms_per_chain": 1.279244102564101,
+      "warmup_ms": 51.13819999999958
+    }
+  },
+  "parameter_counts": {
+    "DUET DenseNet": 652577,
+    "DUET TCN": 524897,
+    "DUET ensemble": 1563907,
+    "DUET graph": 386433,
+    "GRASSP RNA-FM": 89957
+  },
+  "repeats": 5,
+  "scope": "Downstream model forward from precomputed frozen-language-model features and graph tensors. This excludes language-model embedding extraction, RNAfold and GRASSP 3D graph construction.",
+  "shared_chains": 39,
+  "splits": [
+    "TE18",
+    "TL12",
+    "JL10"
+  ],
+  "torch_threads": 1
+}

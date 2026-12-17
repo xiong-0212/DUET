@@ -11,12 +11,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.large_results import (
+from duet_clean.large_results import (  # noqa: E402
     output_path,
     save_standard_result,
     standardize_result,
 )
-from duet_clean.large_training import select_cv_hyperparameters
+from duet_clean.large_training import select_cv_hyperparameters  # noqa: E402
 
 
 SEEDS = [42, 0, 1, 2, 3, 7, 11, 13, 17, 23]

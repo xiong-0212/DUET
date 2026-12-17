@@ -9,8 +9,8 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.cobra import CoBRAHead
-from duet_clean.comparison import holm_adjust
+from duet_clean.cobra import CoBRAHead  # noqa: E402
+from duet_clean.comparison import holm_adjust  # noqa: E402
 
 
 class CoBRAHeadTests(unittest.TestCase):

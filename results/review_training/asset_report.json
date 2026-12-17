@@ -1,0 +1,21 @@
+{
+  "assets": [
+    "dual_review_modal_cv5.pt",
+    "dual_review_raw388_cv5.pt",
+    "dual_review_size_220_cv5.pt",
+    "dual_review_size_40_cv5.pt",
+    "dual_review_union_cv5.pt",
+    "graph_review_modal_cv5.pt",
+    "graph_review_raw388_cv5.pt",
+    "graph_review_size_220_cv5.pt",
+    "graph_review_size_40_cv5.pt",
+    "graph_review_union_cv5.pt"
+  ],
+  "manifests": [
+    "review_raw388_cv5",
+    "review_union_cv5",
+    "review_modal_cv5",
+    "review_size_40_cv5",
+    "review_size_220_cv5"
+  ]
+}

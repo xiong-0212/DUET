@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.followup_stats import METRICS
+from duet_clean.followup_stats import METRICS  # noqa: E402
 
 
 EXPECTED_SIZE_METHODS = [
@@ -259,6 +259,70 @@ def main() -> int:
         checks["duplicate_weighting"] = {
             "models": list(duplicate["summaries"]),
             "variants": ["group", "uniform", "dedup"],
+        }
+
+    ensemble_path = (
+        ROOT
+        / "results"
+        / "followup"
+        / "ensemble_controls"
+        / "ensemble_controls.json"
+    )
+    if not ensemble_path.exists():
+        errors.append("missing ensemble_controls/ensemble_controls.json")
+    else:
+        ensemble = load(ensemble_path)
+        expected_variants = {
+            "duet_full",
+            "tower_graph_tcn",
+            "tower_graph_dense",
+            "tower_tcn_dense",
+            "same_arch_rgcn_three_inputs",
+            "same_arch_grassp_two_encoders",
+        }
+        if set(ensemble.get("variants", {})) != expected_variants:
+            errors.append("ensemble_controls: unexpected variant set")
+        if not ensemble.get("protocol", {}).get("no_retraining"):
+            errors.append("ensemble_controls: no_retraining flag is not true")
+        if len(ensemble.get("protocol", {}).get("seeds", [])) != 10:
+            errors.append("ensemble_controls: expected ten paired seeds")
+        for group in [
+            "tower_pairs_vs_full",
+            "same_arch_vs_single",
+            "same_arch_vs_duet_three",
+            "same_arch_vs_duet_three_metrics",
+        ]:
+            if group not in ensemble.get("comparisons", {}):
+                errors.append(f"ensemble_controls: missing {group}")
+        operational = ensemble.get("operational_comparison", {})
+        for set_name in ["internal", "external"]:
+            for metric in ["MCC", "AUC", "AUPRC"]:
+                if metric not in operational.get("performance", {}).get(
+                    set_name, {}
+                ):
+                    errors.append(
+                        f"ensemble_controls: missing operational {set_name}/{metric}"
+                    )
+        if not (
+            float(operational.get("parameter_ratio_duet_over_grassp", 0))
+            > 1
+            and float(
+                operational.get("latency_ratio_duet_over_grassp", 0)
+            )
+            > 1
+        ):
+            errors.append("ensemble_controls: invalid cost ratios")
+        checks["ensemble_controls"] = {
+            "variants": len(ensemble.get("variants", {})),
+            "seeds": len(ensemble.get("protocol", {}).get("seeds", [])),
+            "no_retraining": bool(
+                ensemble.get("protocol", {}).get("no_retraining")
+            ),
+            "operational_sets": list(
+                ensemble.get("operational_comparison", {}).get(
+                    "performance", {}
+                )
+            ),
         }
 
     protocol_audit = load(

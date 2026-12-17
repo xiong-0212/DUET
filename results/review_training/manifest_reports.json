@@ -1,0 +1,74 @@
+{
+  "modal": {
+    "groups": 50,
+    "mode": "modal",
+    "path": "data\\clean\\manifests\\review_modal_cv5.json",
+    "positions": 6653,
+    "relabelled_positions": 536,
+    "relabelled_records": 110
+  },
+  "raw388": {
+    "clusters": 130,
+    "fold_positive": [
+      1157,
+      805,
+      1522,
+      1240,
+      1686
+    ],
+    "fold_sizes": [
+      78,
+      78,
+      77,
+      78,
+      77
+    ],
+    "path": "data\\clean\\manifests\\review_raw388_cv5.json",
+    "pool": 388
+  },
+  "size_220": {
+    "fold_positive": [
+      598,
+      686,
+      735,
+      686,
+      686
+    ],
+    "fold_sizes": [
+      45,
+      44,
+      43,
+      44,
+      44
+    ],
+    "path": "data\\clean\\manifests\\review_size_220_cv5.json",
+    "pool": 220,
+    "positive_160_tier": 2467
+  },
+  "size_40": {
+    "fold_positive": [
+      325,
+      94,
+      78,
+      69,
+      55
+    ],
+    "fold_sizes": [
+      10,
+      9,
+      9,
+      6,
+      6
+    ],
+    "path": "data\\clean\\manifests\\review_size_40_cv5.json",
+    "pool": 40
+  },
+  "union": {
+    "groups": 50,
+    "mode": "union",
+    "path": "data\\clean\\manifests\\review_union_cv5.json",
+    "positions": 6653,
+    "relabelled_positions": 903,
+    "relabelled_records": 125
+  }
+}

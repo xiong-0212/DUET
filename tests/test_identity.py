@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.identity import IdentityEngine
+from duet_clean.identity import IdentityEngine  # noqa: E402
 
 
 class IdentityEngineTests(unittest.TestCase):

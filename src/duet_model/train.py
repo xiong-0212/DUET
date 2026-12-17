@@ -274,7 +274,7 @@ def main():
     train_g = graphs['train']
 
     num_relations = gobj['num_relations']
-    assert all(g.num_relations == num_relations for g in train_g),\
+    assert all(g.num_relations == num_relations for g in train_g), \
         'the number of relations in the graphs does not match the preset'
 
     bs = cfg['train']['batch_size']
@@ -361,12 +361,20 @@ def main():
             out = model(batch.x, ei, et, getattr(batch, 'batch', None),
                         return_feat=hasattr(criterion, 'centers'), edge_weight=ew)
             y = batch.y.float()
+            graph_batch = getattr(batch, 'batch', None)
+            needs_batch = bool(getattr(criterion, 'needs_batch', False))
             if isinstance(out, tuple):
                 logit, feat = out
-                loss, _ = criterion(logit, y, feat)
+                if needs_batch:
+                    loss, _ = criterion(logit, y, feat, graph_batch=graph_batch)
+                else:
+                    loss, _ = criterion(logit, y, feat)
             else:
                 logit = out
-                loss = criterion(logit, y)
+                if needs_batch:
+                    loss = criterion(logit, y, graph_batch=graph_batch)
+                else:
+                    loss = criterion(logit, y)
             opt.zero_grad()
             loss.backward()
             if cfg['train']['grad_clip']:

@@ -1,0 +1,78 @@
+{
+  "benchmark_stratified_component_bootstrap": {
+    "bootstrap_mean": 0.04710506774964324,
+    "ci95": [
+      0.019217080057859416,
+      0.07752267496746355
+    ],
+    "n_resamples_requested": 2000,
+    "observed_delta": 0.047441834254555074,
+    "p_two_sided": 0.0005,
+    "preserve_benchmark_composition": true,
+    "valid_resamples": 2000
+  },
+  "global_component_bootstrap": {
+    "bootstrap_mean": 0.047225138492146726,
+    "ci95": [
+      0.017159992695960073,
+      0.07943615853629644
+    ],
+    "n_resamples_requested": 2000,
+    "observed_delta": 0.047441834254555074,
+    "p_two_sided": 0.0005,
+    "preserve_benchmark_composition": false,
+    "valid_resamples": 2000
+  },
+  "protocol": {
+    "benchmark_deltas": {
+      "JL10": 0.032474733089218145,
+      "RB9": 0.045287821330116704,
+      "TE18": 0.05747726976136434,
+      "TL12": 0.05452751283752113
+    },
+    "bootstrap_seed": 20261024,
+    "component_pairs": [
+      [
+        "1f1t_A",
+        "1q8n_A"
+      ],
+      [
+        "7td7_A",
+        "7tzr_X"
+      ],
+      [
+        "7eaf_A",
+        "3gx2_A"
+      ]
+    ],
+    "identity_threshold": 0.8,
+    "leave_one_benchmark_out": {
+      "JL10": 0.05243086797633406,
+      "RB9": 0.0481598385627012,
+      "TE18": 0.044096689085618666,
+      "TL12": 0.04507994139356639
+    },
+    "min_length_ratio": 0.8,
+    "n_resamples": 2000,
+    "primary_estimand": "mean of benchmark MCC differences",
+    "seeds": [
+      42,
+      0,
+      1,
+      2,
+      3,
+      7,
+      11,
+      13,
+      17,
+      23
+    ],
+    "splits": [
+      "TE18",
+      "TL12",
+      "JL10",
+      "RB9"
+    ],
+    "test_components": 41
+  }
+}

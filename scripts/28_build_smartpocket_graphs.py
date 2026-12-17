@@ -28,17 +28,7 @@ SS_PATH = EXTERNAL / "ss_external.tsv"
 CIF_CACHE = EXTERNAL / "cif_cache.json"
 OUTPUT = ROOT / "data" / "processed" / "smartpocket_external_graphs.pt"
 AUDIT = ROOT / "results" / "large_protocol" / "smartpocket_graphs_audit.json"
-ERNIE_DIR = Path(
-    os.environ.get(
-        "ERNIE_RNA_DIR",
-        str(ROOT / "data" / "external" / "ernierna-ss"),
-    )
-)
-ERNIE_DISPLAY = (
-    "ERNIE_RNA_DIR"
-    if os.environ.get("ERNIE_RNA_DIR")
-    else "data/external/ernierna-ss"
-)
+ERNIE_DIR = Path("E:/paper/jm/ernierna-ss")
 STANDARD = {"A", "C", "G", "U"}
 ALIGNER = Align.PairwiseAligner()
 ALIGNER.mode = "global"
@@ -57,13 +47,6 @@ def pairs_from_dotbracket(value: str) -> list[tuple[int, int]]:
         elif char == ")" and stack:
             pairs.append((stack.pop(), index))
     return pairs
-
-
-def display_path(path: Path) -> str:
-    try:
-        return path.resolve().relative_to(ROOT.resolve()).as_posix()
-    except ValueError:
-        return f"${path.name}"
 
 
 def dotbracket_features(value: str) -> torch.Tensor:
@@ -403,12 +386,12 @@ def main() -> int:
         "grassp_ernie": ("ernie", ["struct3d"], True),
     }
     output: dict[str, Any] = {
-        "source": display_path(SETS_PATH),
+        "source": str(SETS_PATH),
         "feature_definitions": {
             "rnafm": "RNA-FM layer-12 embeddings copied from the prior external audit",
             "rinalmo": "RiNALMo-giga embeddings copied from the prior external audit",
             "dual": "RNA-FM 640-d followed by RiNALMo-giga 1280-d",
-            "ernie": f"ERNIE-RNA 12-layer 768-d embeddings from {ERNIE_DISPLAY}",
+            "ernie": "ERNIE-RNA 12-layer 768-d embeddings extracted from E:/paper/jm/ernierna-ss",
             "struct3d": "directed per-residue top-8 Euclidean neighbours using C4', then P, then C1'",
             "ss_emb": "[paired, opening, closing, unpaired] from the released dot-bracket",
         },
@@ -420,7 +403,7 @@ def main() -> int:
             for record in records
         ]
     torch.save(output, OUTPUT)
-    audit["output"] = display_path(OUTPUT)
+    audit["output"] = str(OUTPUT)
     audit["n_chains"] = len(records)
     audit["feature_definitions"] = output["feature_definitions"]
     AUDIT.write_text(

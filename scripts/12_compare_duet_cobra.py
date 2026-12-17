@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.comparison import (
+from duet_clean.comparison import (  # noqa: E402
     EXTERNAL_TESTS,
     SEEDS,
     ensemble_run,
@@ -22,7 +22,7 @@ from duet_clean.comparison import (
     paired_test,
     summarize_method,
 )
-from duet_clean.io import write_json
+from duet_clean.io import write_json  # noqa: E402
 
 
 PAPER_MCC = {"TE18": 0.190, "TL12": 0.546, "JL10": 0.293, "RB9": 0.557}

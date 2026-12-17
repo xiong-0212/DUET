@@ -22,11 +22,6 @@ class LargeAssetTests(unittest.TestCase):
             "grassp_rnafm_large_p80_cv5.pt": 640,
             "grassp_ernie_large_p80_cv5.pt": 768,
         }
-        if not all(
-            (ROOT / "data" / "processed" / name).exists()
-            for name in expected
-        ):
-            self.skipTest("requires generated graph assets")
         for name, dimension in expected.items():
             payload = torch.load(
                 ROOT / "data" / "processed" / name,
@@ -37,11 +32,8 @@ class LargeAssetTests(unittest.TestCase):
             self.assertEqual(payload["graphs"]["pool"][0].x.size(1), dimension)
 
     def test_external_assets_are_complete(self) -> None:
-        asset = ROOT / "data" / "processed" / "smartpocket_external_graphs.pt"
-        if not asset.exists():
-            self.skipTest("requires generated external graph assets")
         payload = torch.load(
-            asset,
+            ROOT / "data" / "processed" / "smartpocket_external_graphs.pt",
             map_location="cpu",
             weights_only=False,
         )

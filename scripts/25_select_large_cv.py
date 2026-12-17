@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.large_training import select_cv_hyperparameters
+from duet_clean.large_training import select_cv_hyperparameters  # noqa: E402
 
 
 METHODS = [
@@ -17,6 +17,17 @@ METHODS = [
     "duet_graph",
     "duet_tcn",
     "duet_dense",
+    "duet_dual_graph",
+    "duet_transformer_rinalmo",
+    "duet_transformer_rnafm",
+    "duet_transformer_dual",
+    "duet_dual_tcn",
+    "duet_dual_dense",
+    "duet_graph_rank",
+    "duet_tcn_rank",
+    "duet_dense_rank",
+    "graph_seq3d_rank",
+    "graph_seqss3d_rank",
     "graph_seq3d",
     "graph_seq3d_shuffle",
     "graph_seqss3d",

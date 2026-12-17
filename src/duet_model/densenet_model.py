@@ -5,7 +5,7 @@ import torch.nn as nn
 
 
 def pad_sequences(x, batch):
-
+    
     n = x.size(0)
     c = x.size(1)
     counts = torch.bincount(batch, minlength=int(batch.max()) + 1)
@@ -19,7 +19,7 @@ def pad_sequences(x, batch):
 
 
 class _Stem(nn.Module):
-
+    
 
     def __init__(self, in_ch, out_ch):
         super().__init__()
@@ -32,7 +32,7 @@ class _Stem(nn.Module):
 
 
 class _DenseLayer(nn.Module):
-
+    
 
     def __init__(self, in_ch, growth, k=3, dropout=0.1):
         super().__init__()
@@ -46,7 +46,7 @@ class _DenseLayer(nn.Module):
 
 
 class _DenseBlock(nn.Module):
-
+    
 
     def __init__(self, in_ch, growth, layers, k=3, dropout=0.1):
         super().__init__()
@@ -63,7 +63,7 @@ class _DenseBlock(nn.Module):
 
 
 class _Transition(nn.Module):
-
+    
 
     def __init__(self, in_ch, dropout=0.1):
         super().__init__()
@@ -82,7 +82,7 @@ class _Transition(nn.Module):
 
 
 class DenseSeqTower(nn.Module):
-
+    
 
     def __init__(self, in_dim=1280, stem=256, growth=64, layers=(4, 4, 4), k=3,
                  dropout=0.1, head_hidden=64, head_dropout=0.4, split_dim=0, **kwargs):

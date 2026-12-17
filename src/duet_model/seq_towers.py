@@ -7,7 +7,7 @@ from densenet_model import _Stem, pad_sequences
 
 
 class _TCNBlock(nn.Module):
-
+    
 
     def __init__(self, ch, k=3, dilation=1, dropout=0.1):
         super().__init__()
@@ -22,7 +22,7 @@ class _TCNBlock(nn.Module):
 
 
 class TCNSeqTower(nn.Module):
-
+    
 
     def __init__(self, in_dim=1280, split_dim=0, ch=320, dilations=(1, 2, 4, 8), k=3,
                  dropout=0.1, head_hidden=64, head_dropout=0.4, **kwargs):
@@ -50,7 +50,7 @@ class TCNSeqTower(nn.Module):
 
 
 class _TransformerBlock(nn.Module):
-
+    
 
     def __init__(self, d, heads=4, ffn=512, dropout=0.1):
         super().__init__()
@@ -70,7 +70,7 @@ class _TransformerBlock(nn.Module):
 
 
 class TransformerSeqTower(nn.Module):
-
+    
 
     def __init__(self, in_dim=1280, split_dim=0, d=256, heads=4, ffn=640, layers=2,
                  max_len=161, dropout=0.1, head_hidden=64, head_dropout=0.4, **kwargs):

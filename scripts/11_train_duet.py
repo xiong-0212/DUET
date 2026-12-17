@@ -46,7 +46,7 @@ def main() -> int:
             for index, (process, tag, seed, started, log) in enumerate(running):
                 if process.poll() is not None:
                     running.pop(index)
-                    log.close()
+                    log.close()  # type: ignore[attr-defined]
                     if process.returncode:
                         failures.append((tag, seed, int(process.returncode)))
                         print(f"[fail] {tag} seed {seed} ({process.returncode})", flush=True)

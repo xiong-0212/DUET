@@ -49,22 +49,16 @@ class FollowupDataTests(unittest.TestCase):
             self.assertLess(max(positives) - min(positives), old_range / 4)
 
     def test_shuffled_graph_preserves_degrees_and_sequence_edges(self) -> None:
-        true_path = ROOT / "data" / "processed" / "graph_seq3d_large_p80_cv5.pt"
-        shuffled_path = (
-            ROOT
-            / "data"
-            / "processed"
-            / "graph_seq3d_shuffle_large_p80_cv5.pt"
-        )
-        if not true_path.exists() or not shuffled_path.exists():
-            self.skipTest("requires generated large-protocol graph assets")
         true_obj = torch.load(
-            true_path,
+            ROOT / "data" / "processed" / "graph_seq3d_large_p80_cv5.pt",
             map_location="cpu",
             weights_only=False,
         )
         shuffled_obj = torch.load(
-            shuffled_path,
+            ROOT
+            / "data"
+            / "processed"
+            / "graph_seq3d_shuffle_large_p80_cv5.pt",
             map_location="cpu",
             weights_only=False,
         )

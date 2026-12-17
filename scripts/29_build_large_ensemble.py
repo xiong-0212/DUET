@@ -11,12 +11,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.large_results import (
+from duet_clean.large_results import (  # noqa: E402
     output_path,
     save_standard_result,
     standardize_result,
 )
-from duet_clean.large_training import select_cv_hyperparameters
+from duet_clean.large_training import select_cv_hyperparameters  # noqa: E402
 
 
 METHOD = "duet_ensemble"
@@ -44,12 +44,12 @@ def merge(per_chain_members: list[dict[str, dict]], split: str) -> dict:
     return merged
 
 
-def build_cv() -> int:
+def build_cv(results_root: str) -> int:
     fold_results = []
     for fold in range(5):
         members = []
         for method in MEMBERS:
-            path = output_path("cv", method, 42, fold)
+            path = output_path("cv", method, 42, fold, results_root=results_root)
             if not path.exists():
                 print(f"[wait] missing {path.relative_to(ROOT)}")
                 return 1
@@ -74,7 +74,7 @@ def build_cv() -> int:
             "member_methods": MEMBERS,
             "member_epochs": [member["selected_epoch"] for member in members],
         }
-        save_standard_result("cv", result)
+        save_standard_result("cv", result, results_root=results_root)
         fold_results.append(result)
     selected = select_cv_hyperparameters(fold_results)
     selected.update(
@@ -85,7 +85,9 @@ def build_cv() -> int:
             "member_methods": MEMBERS,
         }
     )
-    output = ROOT / "results" / "large_protocol" / "cv" / METHOD / "selected.json"
+    output = Path(results_root) / "cv" / METHOD / "selected.json"
+    if not output.is_absolute():
+        output = ROOT / output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
         json.dumps(selected, indent=2, sort_keys=True) + "\n",
@@ -98,19 +100,19 @@ def build_cv() -> int:
     return 0
 
 
-def build_final() -> int:
-    selected_path = (
-        ROOT / "results" / "large_protocol" / "cv" / METHOD / "selected.json"
-    )
+def build_final(results_root: str, seeds: list[int]) -> int:
+    selected_path = Path(results_root) / "cv" / METHOD / "selected.json"
+    if not selected_path.is_absolute():
+        selected_path = ROOT / selected_path
     if not selected_path.exists():
         print("[wait] run --stage cv first")
         return 1
     selected = json.loads(selected_path.read_text(encoding="utf-8"))
     threshold = float(selected["threshold"])
-    for seed in SEEDS:
+    for seed in seeds:
         members = []
         for method in MEMBERS:
-            path = output_path("final", method, seed)
+            path = output_path("final", method, seed, results_root=results_root)
             if not path.exists():
                 print(f"[wait] missing {path.relative_to(ROOT)}")
                 return 1
@@ -132,7 +134,7 @@ def build_final() -> int:
         result["member_thresholds"] = [
             member["threshold"] for member in members
         ]
-        save_standard_result("final", result)
+        save_standard_result("final", result, results_root=results_root)
         print(
             f"[final] {METHOD} seed={seed} "
             f"MCC={np.mean([result['test'][split]['MCC'] for split in TEST_SPLITS]):.4f}"
@@ -143,8 +145,14 @@ def build_final() -> int:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", choices=["cv", "final"], required=True)
+    parser.add_argument("--results-root", default="results/large_protocol")
+    parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
     args = parser.parse_args()
-    return build_cv() if args.stage == "cv" else build_final()
+    return (
+        build_cv(args.results_root)
+        if args.stage == "cv"
+        else build_final(args.results_root, args.seeds)
+    )
 
 
 if __name__ == "__main__":

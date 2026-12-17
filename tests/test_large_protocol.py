@@ -7,14 +7,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.identity import IdentityEngine
-from duet_clean.large_protocol import (
+from duet_clean.identity import IdentityEngine  # noqa: E402
+from duet_clean.large_protocol import (  # noqa: E402
     LARGE_MANIFEST,
     connected_components,
     load_large_manifest,
     sampling_weights,
 )
-from duet_clean.models import Record
+from duet_clean.models import Record  # noqa: E402
 
 
 def record(rna_id: str, sequence: str) -> Record:

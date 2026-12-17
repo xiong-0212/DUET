@@ -15,6 +15,15 @@
         "dedup"
       ]
     },
+    "ensemble_controls": {
+      "no_retraining": true,
+      "operational_sets": [
+        "external",
+        "internal"
+      ],
+      "seeds": 10,
+      "variants": 6
+    },
     "grasp_grid": {
       "ernie": {
         "confirmed": 3,

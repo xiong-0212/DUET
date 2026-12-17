@@ -12,8 +12,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from duet_clean.large_protocol import LARGE_MANIFEST
-from duet_clean.large_results import (
+from duet_clean.large_protocol import LARGE_MANIFEST  # noqa: E402
+from duet_clean.large_results import (  # noqa: E402
     load_selected,
     output_path,
     save_standard_result,
@@ -39,6 +39,77 @@ METHODS = {
         "arch": "dense",
         "model_kv": "stem=160,growth=40",
         "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "duet_dual_graph": {
+        "graphs": "data/processed/dual_large_p80_cv5.pt",
+        "arch": "rgcn",
+        "model_kv": None,
+        "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "duet_transformer_rinalmo": {
+        "graphs": "data/processed/dual_large_p80_cv5.pt",
+        "arch": "transformer",
+        "model_kv": "d=128,ffn=512,heads=4,seq_layers=2,max_len=700,split_dim=640",
+        "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "duet_transformer_rnafm": {
+        "graphs": "data/processed/graph_large_p80_cv5.pt",
+        "arch": "transformer",
+        "model_kv": "d=128,ffn=512,heads=4,seq_layers=2,max_len=700,split_dim=0",
+        "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "duet_transformer_dual": {
+        "graphs": "data/processed/dual_large_p80_cv5.pt",
+        "arch": "transformer",
+        "model_kv": "d=128,ffn=512,heads=4,seq_layers=2,max_len=700,split_dim=0",
+        "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "duet_dual_tcn": {
+        "graphs": "data/processed/dual_large_p80_cv5.pt",
+        "arch": "tcn",
+        "model_kv": "ch=160,split_dim=0",
+        "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "duet_dual_dense": {
+        "graphs": "data/processed/dual_large_p80_cv5.pt",
+        "arch": "dense",
+        "model_kv": "stem=160,growth=40,split_dim=0",
+        "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "duet_graph_rank": {
+        "graphs": "data/processed/graph_large_p80_cv5.pt",
+        "arch": "rgcn",
+        "model_kv": None,
+        "loss": "tcl_focal_rank",
+        "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "duet_tcn_rank": {
+        "graphs": "data/processed/dual_large_p80_cv5.pt",
+        "arch": "tcn",
+        "model_kv": "ch=160",
+        "loss": "tcl_focal_rank",
+        "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "duet_dense_rank": {
+        "graphs": "data/processed/dual_large_p80_cv5.pt",
+        "arch": "dense",
+        "model_kv": "stem=160,growth=40",
+        "loss": "tcl_focal_rank",
+        "tests": ["TE18", "TL12", "JL10", "RB9"],
+    },
+    "graph_seq3d_rank": {
+        "graphs": "data/processed/graph_seq3d_large_p80_cv5.pt",
+        "arch": "rgcn",
+        "model_kv": None,
+        "loss": "tcl_focal_rank",
+        "tests": ["TE18", "TL12", "JL10"],
+    },
+    "graph_seqss3d_rank": {
+        "graphs": "data/processed/graph_seqss3d_large_p80_cv5.pt",
+        "arch": "rgcn",
+        "model_kv": None,
+        "loss": "tcl_focal_rank",
+        "tests": ["TE18", "TL12", "JL10"],
     },
     "graph_seq3d": {
         "graphs": "data/processed/graph_seq3d_large_p80_cv5.pt",
@@ -75,6 +146,7 @@ def main() -> int:
     parser.add_argument("--folds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     parser.add_argument("--epochs", type=int, default=40)
     parser.add_argument("--manifest", default=LARGE_MANIFEST)
+    parser.add_argument("--graphs", default=None, help="override the processed graph asset")
     parser.add_argument("--results-root", default="results/large_protocol")
     parser.add_argument("--checkpoint-root", default="checkpoints/large")
     parser.add_argument("--run-prefix", default="large")
@@ -127,13 +199,13 @@ def main() -> int:
             "--config",
             str(ROOT / "configs" / "duet_clean.yaml"),
             "--graphs",
-            str(ROOT / spec["graphs"]),
+            str(ROOT / (args.graphs or spec["graphs"])),
             "--tag",
             tag,
             "--seed",
             str(seed),
             "--loss",
-            "tcl_focal",
+            spec.get("loss", "tcl_focal"),
             "--arch",
             spec["arch"],
             "--large_manifest",
