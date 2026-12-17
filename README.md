@@ -86,6 +86,10 @@ ERNIE-RNA weights are likewise external to the repository:
 $env:ERNIE_RNA_DIR = "path\to\ernierna"
 ```
 
+The raw-feature reconstruction script uses `RNAFM_REPO`, `RNAFM_CKPT` and
+`SS_OUTPUT` when provided; otherwise it reads the repository-relative paths
+under `external/` and `data/raw/`.
+
 ## Reproduce
 
 Run the data build and tests:
